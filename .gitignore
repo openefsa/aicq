@@ -1,0 +1,5 @@
+src/aicq.egg-info
+uv.lock
+src/efsa.artifacts.python.aicq_common.egg-info/
+__pycache__
+.coverage

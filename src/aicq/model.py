@@ -381,6 +381,7 @@ class DataExtractionJobResult(BaseModel):
    data_extraction_irrs: list[IRRDataExtraction]    
    failed_files: list[FailedFileInfo]
    user_email: str
+   collection_id: UUID | None
    
    
 class ScreeningJobResult(BaseModel):

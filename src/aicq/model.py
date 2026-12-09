@@ -23,6 +23,9 @@ def assert_valid_schema(value):
             enum_vals=info['items']['enum']
             if len(enum_vals)==0:
                 raise ValueError(f"multi-enum '{name}' has no enum_values")
+        if info.get('type') in {'string',"integer","number","boolean"}:    
+            if 'enum' in info:
+                raise ValueError(f"'{name}' cannot have enum_values")
             
             
             
@@ -337,10 +340,31 @@ class EFSAPanel(StrEnum):
     PLH = "PLH",
     PPR = "PPR",
     OTHER = "OTHER"
-    
+
+# class EFSATopic(StrEnum):
+#     AHAW = "Animal Health and Welfare, Biological Hazards",
+#     CONTAM = "Chemical contaminants in food and feed",
+#     ADDITIVES = "Feed additives",
+#     FCM = "Food contact materials",
+#     FI = "Food ingredients",
+#     GMO = "GMO",
+#     NUTRITION = "Nutrition and novel foods",
+#     PESTICIDES = "Pesticides",
+#     PLANTHEALTH = "Plant health",
+
+
+
+
+
+ 
+
+
+ 
+
 
 class PromptElement(BaseModel):
     relevant_panel: EFSAPanel
+    #efsa_topic: EFSATopic
     name: str
     description: str
     tags: set[str]

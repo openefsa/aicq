@@ -164,23 +164,41 @@ class MyTest(unittest.TestCase):
     "required": [
         "housing_system"]})
             
+    def test_incorrect_string_with_enum(self):
+        with self.assertRaises(ValidationError):
+            StructuredOutputSchema(json_schema=
+   {
+    "type": "object",
+    "properties": {
+        "housing_system": {
+            "description": "d",
+        "type": "string",
+        "enum": ["a","b"]
+    }},
+    "required": [
+        "housing_system"]})
+
+
         
     def test_snippet_type(self):
         prompt_elements = [
         PromptElement (name="species",
                        relevant_panel=EFSAPanel.AHAW,
+                       #fsa_topic=EFSATopic.AHAW,
                        tags=set(),
                                  description="which species is the study about ?",
                                  element_type=StringPromptElementType()),
         PromptElement (name="species",
                        relevant_panel=EFSAPanel.AHAW,
+                       #efsa_topic=EFSATopic.AHAW,
                        tags={"test"},
                                  description="which species is the study about ?",
                                  element_type=EnumPromptElementType(options=["a","b"])),
         PromptElement (name="num_animals",
                        tags={"a","b"},
                        relevant_panel=EFSAPanel.AHAW,
-                                 description="how many animals were studied",
+                       #efsa_topic=EFSATopic.AHAW,
+                                description="how many animals were studied",
                                  element_type=NumberPromptElementType())
             
             

@@ -6,6 +6,7 @@
 
 MODEL_INFO = {
     "autocat-runtime-$ENV$-llm-claude-opus-4_6": {
+        "temperature":0.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "oca": ["anthropic", "claude-opus-4-6"],
@@ -14,6 +15,7 @@ MODEL_INFO = {
         },
     },
     "autocat-runtime-$ENV$-llm-claude-opus-4_8": {
+        "temperature":1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "oca": ["anthropic", "claude-opus-4-8"],
@@ -22,6 +24,7 @@ MODEL_INFO = {
         },
     },
     "autocat-runtime-$ENV$-llm-claude-opus-5": {
+        "temperature":1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "benchmarks": {
@@ -30,24 +33,28 @@ MODEL_INFO = {
         "oca": ["anthropic", "claude-opus-5"],
     },
     "autocat-runtime-$ENV$-llm-claude-sonnet-4_5": {
+        "temperature":1.0,
         "env": "databricks",
         "limits": {"max_tokens": 64000},
         "benchmarks": {"benchlm": {"overall": 47.2,"inputPrice": 3, "outputPrice": 15}},
         "oca": ["anthropic", "claude-sonnet-4-5"],
     },
     "autocat-runtime-$ENV$-llm-claude-sonnet-4_6": {
+        "temperature":0.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "benchmarks": {"benchlm": {"overall": 55.3 ,"inputPrice": 3, "outputPrice": 15}},
         "oca": ["anthropic", "claude-sonnet-4-6"],
     },
     "autocat-runtime-$ENV$-llm-gpt4o": {
+        "temperature":0.0,
         "env": "databricks",
         "limits": {"max_tokens": 16384},
         "benchmarks": {"benchlm": {"overall": 29.3,"inputPrice": 2.5, "outputPrice": 10}}, 
         "oca": ["azure", "gpt-4o-1120"],
     },
     "autocat-runtime-$ENV$-llm-gpt4o-mini": {
+        "temperature":0.0,
         "env": "databricks",
         "limits": {"max_tokens": 16384},
         "benchmarks": {
@@ -56,18 +63,21 @@ MODEL_INFO = {
         "oca": ["azure", "gpt-4o-mini-0718"],
     },
     "autocat-runtime-$ENV$-llm-gpt5": {
+        "temperature":1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "benchmarks": {"benchlm": {"overall": 0}},
         "oca": ["azure", "gpt-5"],
     },
     "autocat-runtime-$ENV$-llm-gpt5_1": {
+        "temperature":0.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "benchmarks": {"benchlm": {"overall": 56.8,"inputPrice": 1.25, "outputPrice": 10}},
         "oca": ["azure", "gpt-5.1"],
     },
     "autocat-runtime-$ENV$-llm-gpt5_4": {
+        "temperature":0.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "benchmarks": {
@@ -76,6 +86,7 @@ MODEL_INFO = {
         "oca": ["azure", "gpt-5.4"],
     },
     "autocat-runtime-$ENV$-llm-gpt5_5": {
+        "temperature":1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "oca": ["azure", "gpt-5.5"],
@@ -84,6 +95,7 @@ MODEL_INFO = {
         },
     },
     "autocat-runtime-$ENV$-llm-gpt5_6-luna": {
+        "temperature":1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "benchmarks": {
@@ -92,6 +104,7 @@ MODEL_INFO = {
         "oca": ["azure", "gpt-5.5"],
     },
     "autocat-runtime-$ENV$-llm-gpt5_6-sol": {
+        "temperature":1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "benchmarks": {
@@ -100,6 +113,7 @@ MODEL_INFO = {
         "oca": ["azure", "gpt-5.6-sol"],
     },
     "autocat-runtime-$ENV$-llm-gpt5_6-terra": {
+        "temperature":1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "benchmarks": {
@@ -108,6 +122,7 @@ MODEL_INFO = {
         "oca": ["azure", "gpt-5.6-terra"],
     },
     "autocat-runtime-$ENV$-llm-gpt5-mini": {
+        "temperature":1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "benchmarks": {
@@ -116,6 +131,7 @@ MODEL_INFO = {
         "oca": ["azure", "gpt-5-mini"],
     },
     "autocat-runtime-$ENV$-llm-gpt5-nano": {
+        "temperature":1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "benchmarks": {"benchlm": {"overall": 36.4, "inputPrice": 0.05, "outputPrice": 0.4}},

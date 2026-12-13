@@ -12,7 +12,8 @@
 			"extensions": [
 				"mechatroner.rainbow-csv",
 				"charliermarsh.ruff",
-				"ms-python.python"
+				"ms-python.python",
+				"ms-python.flake8"
 			]
 		}
 	},

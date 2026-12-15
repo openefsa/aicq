@@ -6,132 +6,112 @@
 
 MODEL_INFO = {
     "autocat-runtime-$ENV$-llm-claude-opus-4_6": {
-        "temperature":0.0,
+        "temperature": 0.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "oca": ["anthropic", "claude-opus-4-6"],
-        "benchmarks": {
-            "benchlm": {"overall": 61.82, "inputPrice": 5, "outputPrice": 25}
-        },
+        "benchmarks": {"benchlm": {"overall": 61.82, "inputPrice": 5, "outputPrice": 25}},
     },
     "autocat-runtime-$ENV$-llm-claude-opus-4_8": {
-        "temperature":1.0,
+        "temperature": 1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "oca": ["anthropic", "claude-opus-4-8"],
-        "benchmarks": {
-            "benchlm": {"overall": 69.63, "inputPrice": 5, "outputPrice": 25}
-        },
+        "benchmarks": {"benchlm": {"overall": 69.63, "inputPrice": 5, "outputPrice": 25}},
     },
     "autocat-runtime-$ENV$-llm-claude-opus-5": {
-        "temperature":1.0,
+        "temperature": 1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
-        "benchmarks": {
-            "benchlm": {"overall": 79.68, "inputPrice": 5, "outputPrice": 25}
-        },
+        "benchmarks": {"benchlm": {"overall": 79.68, "inputPrice": 5, "outputPrice": 25}},
         "oca": ["anthropic", "claude-opus-5"],
     },
     "autocat-runtime-$ENV$-llm-claude-sonnet-4_5": {
-        "temperature":1.0,
+        "temperature": 1.0,
         "env": "databricks",
         "limits": {"max_tokens": 64000},
-        "benchmarks": {"benchlm": {"overall": 47.2,"inputPrice": 3, "outputPrice": 15}},
+        "benchmarks": {"benchlm": {"overall": 47.2, "inputPrice": 3, "outputPrice": 15}},
         "oca": ["anthropic", "claude-sonnet-4-5"],
     },
     "autocat-runtime-$ENV$-llm-claude-sonnet-4_6": {
-        "temperature":0.0,
+        "temperature": 0.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
-        "benchmarks": {"benchlm": {"overall": 55.3 ,"inputPrice": 3, "outputPrice": 15}},
+        "benchmarks": {"benchlm": {"overall": 55.3, "inputPrice": 3, "outputPrice": 15}},
         "oca": ["anthropic", "claude-sonnet-4-6"],
     },
     "autocat-runtime-$ENV$-llm-gpt4o": {
-        "temperature":0.0,
+        "temperature": 0.0,
         "env": "databricks",
         "limits": {"max_tokens": 16384},
-        "benchmarks": {"benchlm": {"overall": 29.3,"inputPrice": 2.5, "outputPrice": 10}}, 
+        "benchmarks": {"benchlm": {"overall": 29.3, "inputPrice": 2.5, "outputPrice": 10}},
         "oca": ["azure", "gpt-4o-1120"],
     },
     "autocat-runtime-$ENV$-llm-gpt4o-mini": {
-        "temperature":0.0,
+        "temperature": 0.0,
         "env": "databricks",
         "limits": {"max_tokens": 16384},
-        "benchmarks": {
-            "benchlm": {"overall": 25.73, "inputPrice": 0.15, "outputPrice": 0.60}
-        },
+        "benchmarks": {"benchlm": {"overall": 25.73, "inputPrice": 0.15, "outputPrice": 0.60}},
         "oca": ["azure", "gpt-4o-mini-0718"],
     },
     "autocat-runtime-$ENV$-llm-gpt5": {
-        "temperature":1.0,
+        "temperature": 1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "benchmarks": {"benchlm": {"overall": 0}},
         "oca": ["azure", "gpt-5"],
     },
     "autocat-runtime-$ENV$-llm-gpt5_1": {
-        "temperature":0.0,
+        "temperature": 0.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
-        "benchmarks": {"benchlm": {"overall": 56.8,"inputPrice": 1.25, "outputPrice": 10}},
+        "benchmarks": {"benchlm": {"overall": 56.8, "inputPrice": 1.25, "outputPrice": 10}},
         "oca": ["azure", "gpt-5.1"],
     },
     "autocat-runtime-$ENV$-llm-gpt5_4": {
-        "temperature":0.0,
+        "temperature": 0.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
-        "benchmarks": {
-            "benchlm": {"overall": 66.4, "inputPrice": 2.5, "outputPrice": 15}
-        },
+        "benchmarks": {"benchlm": {"overall": 66.4, "inputPrice": 2.5, "outputPrice": 15}},
         "oca": ["azure", "gpt-5.4"],
     },
     "autocat-runtime-$ENV$-llm-gpt5_5": {
-        "temperature":1.0,
+        "temperature": 1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "oca": ["azure", "gpt-5.5"],
-        "benchmarks": {
-            "benchlm": {"overall": 68.82, "inputPrice": 5, "outputPrice": 30}
-        },
+        "benchmarks": {"benchlm": {"overall": 68.82, "inputPrice": 5, "outputPrice": 30}},
     },
     "autocat-runtime-$ENV$-llm-gpt5_6-luna": {
-        "temperature":1.0,
+        "temperature": 1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
-        "benchmarks": {
-            "benchlm": {"overall": 63.8, "inputPrice": 0.2, "outputPrice": 1.2}
-        },
+        "benchmarks": {"benchlm": {"overall": 63.8, "inputPrice": 0.2, "outputPrice": 1.2}},
         "oca": ["azure", "gpt-5.5"],
     },
     "autocat-runtime-$ENV$-llm-gpt5_6-sol": {
-        "temperature":1.0,
+        "temperature": 1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
-        "benchmarks": {
-            "benchlm": {"overall": 74.83, "inputPrice": 4, "outputPrice": 20}
-        },
+        "benchmarks": {"benchlm": {"overall": 74.83, "inputPrice": 4, "outputPrice": 20}},
         "oca": ["azure", "gpt-5.6-sol"],
     },
     "autocat-runtime-$ENV$-llm-gpt5_6-terra": {
-        "temperature":1.0,
+        "temperature": 1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
-        "benchmarks": {
-            "benchlm": {"overall": 69.81, "inputPrice": 2, "outputPrice": 12}
-        },
+        "benchmarks": {"benchlm": {"overall": 69.81, "inputPrice": 2, "outputPrice": 12}},
         "oca": ["azure", "gpt-5.6-terra"],
     },
     "autocat-runtime-$ENV$-llm-gpt5-mini": {
-        "temperature":1.0,
+        "temperature": 1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
-        "benchmarks": {
-            "benchlm": {"overall": 47.92, "inputPrice": 0.25, "outputPrice": 2}
-        },
+        "benchmarks": {"benchlm": {"overall": 47.92, "inputPrice": 0.25, "outputPrice": 2}},
         "oca": ["azure", "gpt-5-mini"],
     },
     "autocat-runtime-$ENV$-llm-gpt5-nano": {
-        "temperature":1.0,
+        "temperature": 1.0,
         "env": "databricks",
         "limits": {"max_tokens": 128000},
         "benchmarks": {"benchlm": {"overall": 36.4, "inputPrice": 0.05, "outputPrice": 0.4}},

@@ -7,7 +7,7 @@ from python_aicq_common.llm import get_model_info, get_model_list
 from python_aicq_common.model import (
     ConversionMethod,
     DataExtractionJobRequest,
-    EFSAPanel,
+    EFSATopic,
     EnumPromptElementType,
     NumberPromptElementType,
     PromptElement,
@@ -61,32 +61,27 @@ class MyTest(unittest.TestCase):
         self.assertSetEqual(
             set(get_model_list("create")),
             {
-                    "autocat-runtime-create-1c-llm-claude-opus-4_6",
-                    "autocat-runtime-create-1c-llm-claude-opus-4_8",
-                    "autocat-runtime-create-1c-llm-claude-opus-5",
-                    "autocat-runtime-create-1c-llm-claude-sonnet-4_5",
-                    "autocat-runtime-create-1c-llm-claude-sonnet-4_6",
-                    "autocat-runtime-create-1c-llm-gpt4o",
-                    "autocat-runtime-create-1c-llm-gpt4o-mini",
-                    "autocat-runtime-create-1c-llm-gpt5",
-                    "autocat-runtime-create-1c-llm-gpt5_1",
-                    "autocat-runtime-create-1c-llm-gpt5_4",
-                    "autocat-runtime-create-1c-llm-gpt5_5",
-                    "autocat-runtime-create-1c-llm-gpt5_6-luna",
-                    "autocat-runtime-create-1c-llm-gpt5_6-sol",
-                    "autocat-runtime-create-1c-llm-gpt5_6-terra",
-                    "autocat-runtime-create-1c-llm-gpt5-mini",
-                    "autocat-runtime-create-1c-llm-gpt5-nano",
-                },
+                "autocat-runtime-create-1c-llm-claude-opus-4_6",
+                "autocat-runtime-create-1c-llm-claude-opus-4_8",
+                "autocat-runtime-create-1c-llm-claude-opus-5",
+                "autocat-runtime-create-1c-llm-claude-sonnet-4_5",
+                "autocat-runtime-create-1c-llm-claude-sonnet-4_6",
+                "autocat-runtime-create-1c-llm-gpt4o",
+                "autocat-runtime-create-1c-llm-gpt4o-mini",
+                "autocat-runtime-create-1c-llm-gpt5",
+                "autocat-runtime-create-1c-llm-gpt5_1",
+                "autocat-runtime-create-1c-llm-gpt5_4",
+                "autocat-runtime-create-1c-llm-gpt5_5",
+                "autocat-runtime-create-1c-llm-gpt5_6-luna",
+                "autocat-runtime-create-1c-llm-gpt5_6-sol",
+                "autocat-runtime-create-1c-llm-gpt5_6-terra",
+                "autocat-runtime-create-1c-llm-gpt5-mini",
+                "autocat-runtime-create-1c-llm-gpt5-nano",
+            },
         )
 
         self.assertSetEqual(
-            {
-                
-                    get_model_info(m)["limits"]["max_tokens"]
-                    for m in get_model_list("create")
-                
-            },
+            {get_model_info(m)["limits"]["max_tokens"] for m in get_model_list("create")},
             {128000, 64000, 16384},
         )
         self.assertEqual(
@@ -115,112 +110,111 @@ class MyTest(unittest.TestCase):
     def test_output_valid(self):
         StructuredOutputSchema(json_schema=valid_schema)
         StructuredOutputSchema(json_schema={"properties": {"a_thing": {}}})
-        
+
     def test_correct_enum(self):
-        StructuredOutputSchema(json_schema=
-   {
-    "type": "object",
-    "properties": {
-        "housing_system": {
-            "description": "d",
-            "enum": [1,2,3]}},
-    "required": [
-        "housing_system"]})
+        StructuredOutputSchema(
+            json_schema={
+                "type": "object",
+                "properties": {"housing_system": {"description": "d", "enum": [1, 2, 3]}},
+                "required": ["housing_system"],
+            }
+        )
 
     def test_incorrect_enum(self):
         with self.assertRaises(ValidationError):
-            StructuredOutputSchema(json_schema=
-   {
-    "type": "object",
-    "properties": {
-        "housing_system": {
-            "description": "d",
-            "enum": [],
-    }},
-    "required": [
-        "housing_system"]})
-
+            StructuredOutputSchema(
+                json_schema={
+                    "type": "object",
+                    "properties": {
+                        "housing_system": {
+                            "description": "d",
+                            "enum": [],
+                        }
+                    },
+                    "required": ["housing_system"],
+                }
+            )
 
     def test_correct_multi_enum(self):
-            StructuredOutputSchema(json_schema=
-   {
-    "type": "object",
-    "properties": {
-        "housing_system": {
-            "description": "d",
-        "type": "array",
-        "items": {
-            "type": "string",
-            "enum": ["foo","bar"],
-    }}},
-    "required": [
-        "housing_system"]})
+        StructuredOutputSchema(
+            json_schema={
+                "type": "object",
+                "properties": {
+                    "housing_system": {
+                        "description": "d",
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": ["foo", "bar"],
+                        },
+                    }
+                },
+                "required": ["housing_system"],
+            }
+        )
 
     def test_incorrect_multi_enum(self):
         with self.assertRaises(ValidationError):
-            StructuredOutputSchema(json_schema=
-   {
-    "type": "object",
-    "properties": {
-        "housing_system": {
-            "description": "d",
-        "type": "array",
-        "items": {
-            "type": "string",
-            "enum": [],
-    }}},
-    "required": [
-        "housing_system"]})
-            
+            StructuredOutputSchema(
+                json_schema={
+                    "type": "object",
+                    "properties": {
+                        "housing_system": {
+                            "description": "d",
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [],
+                            },
+                        }
+                    },
+                    "required": ["housing_system"],
+                }
+            )
+
     def test_incorrect_string_with_enum(self):
         with self.assertRaises(ValidationError):
-            StructuredOutputSchema(json_schema=
-   {
-    "type": "object",
-    "properties": {
-        "housing_system": {
-            "description": "d",
-        "type": "string",
-        "enum": ["a","b"]
-    }},
-    "required": [
-        "housing_system"]})
+            StructuredOutputSchema(
+                json_schema={
+                    "type": "object",
+                    "properties": {
+                        "housing_system": {"description": "d", "type": "string", "enum": ["a", "b"]}
+                    },
+                    "required": ["housing_system"],
+                }
+            )
 
     def test_snippet_type(self):
-        PromptElement (name="species",
-                       relevant_panel=EFSAPanel.AHAW,
-                       #fsa_topic=EFSATopic.AHAW,
-                       tags=set(),
-                                 description="which species is the study about ?",
-                                 element_type=StringPromptElementType()),
-        PromptElement (name="species",
-                       relevant_panel=EFSAPanel.AHAW,
-                       #efsa_topic=EFSATopic.AHAW,
-                       tags={"test"},
-                                 description="which species is the study about ?",
-                                 element_type=EnumPromptElementType(options=["a","b"])),
-        PromptElement (name="num_animals",
-                       tags={"a","b"},
-                       relevant_panel=EFSAPanel.AHAW,
-                       #efsa_topic=EFSATopic.AHAW,
-                                description="how many animals were studied",
-                                 element_type=NumberPromptElementType())
-            
-            
-        
-        
-        
-        
+        PromptElement(
+            name="species",
+            efsa_topic=EFSATopic.AHAW,
+            tags=set(),
+            description="which species is the study about ?",
+            element_type=StringPromptElementType(),
+        ),
+        PromptElement(
+            name="species",
+            efsa_topic=EFSATopic.AHAW,
+            tags={"test"},
+            description="which species is the study about ?",
+            element_type=EnumPromptElementType(options=["a", "b"]),
+        ),
+        PromptElement(
+            name="num_animals",
+            tags={"a", "b"},
+            efsa_topic=EFSATopic.AHAW,
+            description="how many animals were studied",
+            element_type=NumberPromptElementType(),
+        )
+
     def test_job_request(self):
         DataExtractionJobRequest(
             prompt="test prompt  ${schema} and ${content} placeholders, replaced at runtime.",
             screening_schema=StructuredOutputSchema(json_schema=valid_schema),
             models=["gpt-5"],
-            conversion_method=ConversionMethod.to_image) 
-        
+            conversion_method=ConversionMethod.to_image,
+        )
+
     def test_invalid_prompt_template(self):
         with self.assertRaises(ValidationError):
-            PromptTemplate("should fail")        
-
-        
-            
+            PromptTemplate("should fail")

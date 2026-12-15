@@ -19,33 +19,33 @@ meta_validator = Draft202012Validator(latest_meta_schema)
 
 def assert_valid_schema(value):
     meta_validator.check_schema(value)
-    for name, info in value['properties'].items():
-        if 'enum' in info:
-            enum_vals = info['enum']
+    for name, info in value["properties"].items():
+        if "enum" in info:
+            enum_vals = info["enum"]
             if len(enum_vals) == 0:
                 raise ValueError(f"enum '{name}' has no enum_values")
-        if info.get('type') == 'array':
-            enum_vals = info['items']['enum']
+        if info.get("type") == "array":
+            enum_vals = info["items"]["enum"]
             if len(enum_vals) == 0:
                 raise ValueError(f"multi-enum '{name}' has no enum_values")
-        if info.get('type') in {'string', 'integer', 'number', 'boolean'} and 'enum' in info:
+        if info.get("type") in {"string", "integer", "number", "boolean"} and "enum" in info:
             raise ValueError(f"'{name}' cannot have enum_values")
 
     return value
-    
+
 
 class DOI(RootModel[Annotated[str, Field(pattern=r"^10.*$")]]):
-    root: Annotated[str, Field(pattern=r"^10.*$")] = Field(..., examples=["10.2903/j.efsa.2026.10049"])
+    root: Annotated[str, Field(pattern=r"^10.*$")] = Field(
+        ..., examples=["10.2903/j.efsa.2026.10049"]
+    )
     """
     Digital Object Identifier
     """
 
-    
-
 
 class IRRDataExtractionItem(BaseModel):
-    variable_name: str 
-    all_values: list[Any] 
+    variable_name: str
+    all_values: list[Any]
     models: list[str]
     unalike_score: Annotated[float, Field(ge=0.0, le=1.1)] | None = None
     """
@@ -67,7 +67,7 @@ class IRRDataExtractionItem(BaseModel):
     """
     Used if the variable is type 'string'. Contains the LLM agreement scale (0.0-1.0).
     """
-    string_irr_justification:  str | None = None
+    string_irr_justification: str | None = None
     """
     Used if the variable is type 'string'. Contains the LLM justification of agreement/disagreement.
     """
@@ -85,16 +85,14 @@ class IRRDataExtraction(RootModel[list[IRRDataExtractionItem]]):
 
 
 class PromptTemplate(RootModel[str]):
-    
-    @field_validator('root', mode='after')  
+    @field_validator("root", mode="after")
     @classmethod
     def has_placeholders(cls, value: str) -> str:
-            if "${schema}" not in value or "${content}" not in value:
-                raise ValueError("${schema} and/or ${content} are missing from prompt template")
-            else:
-                return value
+        if "${schema}" not in value or "${content}" not in value:
+            raise ValueError("${schema} and/or ${content} are missing from prompt template")
+        else:
+            return value
 
-    
     root: str = Field(
         ...,
         examples=[
@@ -105,25 +103,22 @@ class PromptTemplate(RootModel[str]):
     The overall template of the prompt must contain 2 placeholders. ${schema} and ${content} which will be replaced at runtime.
     """
 
+
 class StructuredOutputSchema(BaseModel):
     """
     JSON schema defining the shape of the data to extract
     """
 
-    json_schema:   Annotated[dict[str, Any], AfterValidator(assert_valid_schema)] 
-    
-    
-
-
+    json_schema: Annotated[dict[str, Any], AfterValidator(assert_valid_schema)]
 
 
 class ExtractedValue(BaseModel):
     variable_name: str
     variable_value: Any
-    
+
+
 class ExtractedValues(RootModel[list[ExtractedValue]]):
     root: list[ExtractedValue]
-
 
 
 class DataExtractionResultMultiple(BaseModel):
@@ -138,8 +133,6 @@ class DataExtractionResult(BaseModel):
     doi: DOI
     extracted_values: ExtractedValues
     files: list[str]
-
-
 
 
 class BibliographicReference(BaseModel):
@@ -165,10 +158,6 @@ class TitleAbstract(BaseModel):
 
     title: str
     abstract: str
-
-
-
-
 
 
 class ValidationDataExtractionItem(BaseModel):
@@ -214,16 +203,8 @@ class ScreeningDecisionItem(BaseModel):
 class ScreeningDecision(RootModel[list[ScreeningDecisionItem]]):
     root: list[ScreeningDecisionItem] = Field(
         ...,
-        examples=[
-            {"screening_criteria": "is_primary", "screening_criteria_decision": True}
-        ],
+        examples=[{"screening_criteria": "is_primary", "screening_criteria_decision": True}],
     )
-
-
-
-
-
-
 
 
 class ScreeningResult(BaseModel):
@@ -261,21 +242,21 @@ class VariableExtractionPrompt(BaseModel):
 
 
 class ConversionMethod(str, Enum):
-    to_text = 'to_text'
-    to_image = 'to_image'
-    to_markdown = 'to_markdown'
+    to_text = "to_text"
+    to_image = "to_image"
+    to_markdown = "to_markdown"
 
 
 class DataExtractionJobRequest(BaseModel):
 
-    @field_validator('prompt', mode='after')  
+    @field_validator("prompt", mode="after")
     @classmethod
     def has_placeholders(cls, value: str) -> str:
-            if "${schema}" not in value or "${content}" not in value:
-                raise ValueError("${schema} and/or ${content} are missing from prompt template")
-            else:
-                return value
-    
+        if "${schema}" not in value or "${content}" not in value:
+            raise ValueError("${schema} and/or ${content} are missing from prompt template")
+        else:
+            return value
+
     prompt: str = Field(
         description="Prompt template with ${schema} and ${content} placeholders, replaced at runtime.",
         examples=[
@@ -289,7 +270,6 @@ class DataExtractionJobRequest(BaseModel):
     models: list[str] = Field(
         description="List of LLM model identifiers to use. Each model independently extracts data.",
     )
-    
 
 
 class AicqJob(BaseModel):
@@ -297,14 +277,12 @@ class AicqJob(BaseModel):
     title: Annotated[str, StringConstraints(ascii_only=True)]
 
 
-
-
 class PromptElementType(BaseModel):
-     type: str 
+    type: str
 
 
 class StringPromptElementType(PromptElementType):
-     type: Literal["string"] = "string"  
+    type: Literal["string"] = "string"
 
 
 class IntegerPromptElementType(BaseModel):
@@ -328,49 +306,47 @@ class MultiEnumPromptElementType(BaseModel):
     type: Literal["multi_enum"] = "multi_enum"
     options: list[str]
 
+
 class EFSAPanel(StrEnum):
-    AHAW = "AHAW",
-    BIOHAZ = "BIOHAZ",
-    CONTAM = "CONTAM",
-    FEEDAP = "FEEDAP",
-    FAF = "FAF",
-    FCM = "FCM",
-    FEZ = "FEZ",
-    GMO = "GMO",
-    NDA = "NDA",
-    PLH = "PLH",
-    PPR = "PPR",
+    AHAW = ("AHAW",)
+    BIOHAZ = ("BIOHAZ",)
+    CONTAM = ("CONTAM",)
+    FEEDAP = ("FEEDAP",)
+    FAF = ("FAF",)
+    FCM = ("FCM",)
+    FEZ = ("FEZ",)
+    GMO = ("GMO",)
+    NDA = ("NDA",)
+    PLH = ("PLH",)
+    PPR = ("PPR",)
     OTHER = "OTHER"
 
-# class EFSATopic(StrEnum):
-#     AHAW = "Animal Health and Welfare, Biological Hazards",
-#     CONTAM = "Chemical contaminants in food and feed",
-#     ADDITIVES = "Feed additives",
-#     FCM = "Food contact materials",
-#     FI = "Food ingredients",
-#     GMO = "GMO",
-#     NUTRITION = "Nutrition and novel foods",
-#     PESTICIDES = "Pesticides",
-#     PLANTHEALTH = "Plant health",
 
-
-
-
-
- 
-
-
- 
+class EFSATopic(StrEnum):
+    AHAW = ("Animal Health and Welfare, Biological Hazards",)
+    CONTAM = ("Chemical contaminants in food and feed",)
+    ADDITIVES = ("Feed additives",)
+    FCM = ("Food contact materials",)
+    FI = ("Food ingredients",)
+    GMO = ("GMO",)
+    NUTRITION = ("Nutrition and novel foods",)
+    PESTICIDES = ("Pesticides",)
+    PLANTHEALTH = ("Plant health",)
+    OTHER = ('other')
 
 
 class PromptElement(BaseModel):
-    relevant_panel: EFSAPanel
-    #efsa_topic: EFSATopic
+    efsa_topic: EFSATopic
     name: str
     description: str
     tags: set[str]
     element_type: Annotated[
-        StringPromptElementType | IntegerPromptElementType | NumberPromptElementType | BooleanPromptElementType | EnumPromptElementType | MultiEnumPromptElementType,
+        StringPromptElementType
+        | IntegerPromptElementType
+        | NumberPromptElementType
+        | BooleanPromptElementType
+        | EnumPromptElementType
+        | MultiEnumPromptElementType,
         Field(discriminator="type"),
     ]
 
@@ -383,29 +359,26 @@ class ExtractionPromptUsage(BaseModel):
     snippet: PromptElement
     comment: str
 
-   
+
 class FailedFileInfo(BaseModel):
     files: list[str]
     error_msg: str
     model_id: str
-    deployment_name: str 
-    deployment_env: str 
+    deployment_name: str
+    deployment_env: str
     host: str
     model: str
-   
-   
+
+
 class DataExtractionJobResult(BaseModel):
-    data_extraction_results: list[DataExtractionResult]    
-    data_extraction_irrs: list[IRRDataExtraction]    
+    data_extraction_results: list[DataExtractionResult]
+    data_extraction_irrs: list[IRRDataExtraction]
     failed_files: list[FailedFileInfo]
     user_email: str
     collection_id: UUID | None
-   
-   
+
+
 class ScreeningJobResult(BaseModel):
-    screening_results: list[ScreeningResult] 
+    screening_results: list[ScreeningResult]
     screening_irrs: IRRScreening
     user_email: str
-   
-    
-   
